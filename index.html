@@ -1,23 +1,105 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lista de Tareas</title>
 
-  <link rel="icon" type="image/svg+xml" href="./img/favicon.png" />
-  <link rel="stylesheet" href="./css/estilos.css" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de Tareas</title>
+    <meta name="description" content="Lista de tareas pendientes.">
+    <meta name="theme-color" content="#0f0f0f">
+
+    <link rel="icon" type="image/png" href="./img/icono-64.png">
+    <link rel="apple-touch-icon" href="./img/icono-180.png">
+
+    <!-- El navegador guarda estos archivos unos minutos: subir el número de "v" hace que
+         todos reciban la versión nueva enseguida -->
+    <link rel="stylesheet" href="./css/estilos.css?v=2">
+    <script type="module" src="./js/scripts.js?v=2"></script>
+    <!-- Los demás módulos. Tienen que estar todos: con esta lista, sw.js guarda la copia para abrir sin señal -->
+    <link rel="modulepreload" href="./js/almacen.js">
+    <link rel="modulepreload" href="./js/cambios.js">
+    <link rel="modulepreload" href="./js/conexion.js">
+    <link rel="modulepreload" href="./js/config.js">
+    <link rel="modulepreload" href="./js/lista.js">
+    <link rel="modulepreload" href="./js/oauth.js">
+    <link rel="modulepreload" href="./js/pantalla.js">
+    <link rel="modulepreload" href="./js/planilla.js">
+    <link rel="modulepreload" href="./js/sheets.js">
+    <link rel="modulepreload" href="./js/version-anterior.js">
 </head>
 
 <body>
-  <header></header>
-  <main></main>
-  <footer></footer>
+    <header>
+        <div class="titulo">
+            <h1>Lista de Tareas</h1>
 
-  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+            <div class="header-row-2">
+                <div class="sync-pill" id="estado" role="status">
+                    <span class="sync-dot"></span>
+                    <span id="estado-texto">Cargando…</span>
+                </div>
+                <button type="button" class="btn-connect" id="btn-actualizar">Conectar</button>
+            </div>
 
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <script src="./js/scripts.js"></script>
+            <p class="cuenta" id="cuenta" hidden>
+                <span id="cuenta-email"></span>
+                <button type="button" class="btn-enlace" id="btn-cuenta">Cambiar cuenta</button>
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <div class="lugar-aviso" id="lugar-aviso">
+            <p class="aviso" id="aviso" role="status" hidden></p>
+        </div>
+
+        <form class="agregarItem" id="form-agregar" onsubmit="return false">
+            <label for="texto">Agregar tarea:</label>
+            <input type="text" id="texto" name="texto" required autocomplete="off">
+
+            <button type="submit">Agregar</button>
+        </form>
+
+        <div class="busqueda">
+            <input type="search" id="buscador" aria-label="Buscar tarea" autocomplete="off" enterkeyhint="search"
+                placeholder="Buscar tarea...">
+            <button type="button" id="btn-limpiar" aria-label="Limpiar búsqueda" hidden>✕</button>
+        </div>
+
+        <section class="items" id="lista" aria-label="Tareas">
+            <p class="vacio" id="vacio"></p>
+        </section>
+
+        <section class="utilidades" aria-label="Copiar o pegar una lista">
+            <div class="copiar-lista">
+                <p>Copiar tareas de esta lista</p>
+                <button type="button" id="btn-copiar">Copiar tareas</button>
+            </div>
+            <form class="importar-lista" id="form-pegar" onsubmit="return false">
+                <label for="pegados">Pegar una lista de tareas que te pasaron:</label>
+                <textarea id="pegados" rows="4" required placeholder="Una tarea por línea o separadas por comas..."></textarea>
+                <button type="submit">Agregar a mis tareas</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="lugar-cartel" role="status">
+        <div class="cartel" id="cartel" hidden>
+            <span id="cartel-texto"></span>
+            <button type="button" id="cartel-boton"></button>
+        </div>
+    </div>
+
+    <!-- Molde: scripts.js lo copia y lo completa -->
+    <template id="plantilla-item">
+        <div class="item-container">
+            <label>
+                <input type="checkbox">
+                <span></span>
+            </label>
+            <button type="button" class="eliminar-item">Eliminar</button>
+        </div>
+    </template>
 </body>
+
 </html>
